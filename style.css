@@ -1,0 +1,931 @@
+:root {
+    --bg-dark: #0a0a0e;
+    --bg-secondary: #121218;
+    --primary: #ffd700;
+    /* Gold */
+    --primary-glow: rgba(255, 215, 0, 0.4);
+    --accent: #00e5ff;
+    /* Cyan/Blue */
+    --accent-glow: rgba(0, 229, 255, 0.4);
+    --text-main: #ffffff;
+    --text-muted: #a0a0b0;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Utilities & Animations */
+/* New Animations */
+@keyframes float-gentle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse-soft {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes background-pan {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Apply new animations */
+.problem-card,
+.step-card,
+.testimonial-card,
+.benefit-item {
+    animation: float-gentle 6s ease-in-out infinite;
+}
+
+.problem-card:nth-child(2n) {
+    animation-delay: 1s;
+}
+
+.problem-card:nth-child(3n) {
+    animation-delay: 2s;
+}
+
+.hero-visual .glass-card {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Enhanced Gradient Background for sections */
+.section-gradient {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, #1a1a2e 50%, var(--bg-secondary) 100%);
+    background-size: 200% 200%;
+    animation: background-pan 15s ease infinite;
+}
+
+.hero h1 {
+    background: linear-gradient(to right, #fff, #ffd700, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    50% {
+        box-shadow: 0 0 40px var(--primary-glow), 0 0 20px var(--accent-glow);
+    }
+
+    100% {
+        box-shadow: 0 0 20px var(--primary-glow);
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 {
+    transition-delay: 0.1s;
+}
+
+.delay-2 {
+    transition-delay: 0.2s;
+}
+
+.delay-3 {
+    transition-delay: 0.3s;
+}
+
+.floating-badge {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Buttons */
+.cta-button {
+    display: inline-block;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary), #ffa500);
+    color: #000;
+    font-weight: 700;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 0 20px var(--primary-glow);
+    animation: glowPulse 3s infinite;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: linear-gradient(135deg, #ffa500, var(--primary));
+}
+
+.cta-button.big {
+    font-size: 1.2rem;
+    padding: 20px 48px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Christian Family / Connection background image */
+    background: linear-gradient(rgba(10, 10, 14, 0.85), rgba(10, 10, 14, 0.7)),
+        url('https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?q=80&w=2600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 100px 0;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 2;
+    position: relative;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(to right, #fff, #a0a0b0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .subtitle {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.hero .description {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-visual {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    z-index: 0;
+    /* Moved behind content */
+    pointer-events: none;
+}
+
+.glowing-orb {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+    opacity: 0.2;
+    animation: pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0.2;
+    }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    animation: bounce 2s infinite;
+}
+
+.scroll-indicator .arrow {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(45deg);
+    margin-top: 8px;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+
+.section-dark {
+    background-color: var(--bg-dark);
+}
+
+.section-gradient {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-secondary) 100%);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Problem Grid */
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.problem-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 30px;
+    border-radius: 16px;
+    transition: var(--transition);
+}
+
+.problem-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.problem-card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.problem-card:hover .icon {
+    transform: scale(1.2);
+}
+
+.reassurance {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Solution Section */
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.tag-highlight {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.benefit-list {
+    margin-top: 30px;
+}
+
+.benefit-list li {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.benefit-list li:hover {
+    transform: translateX(10px);
+    color: var(--text-main);
+}
+
+.product-mockup {
+    background: linear-gradient(135deg, #222, #111);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s ease;
+}
+
+.product-mockup:hover {
+    transform: perspective(1000px) rotateY(10deg);
+}
+
+.product-mockup::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 22px;
+    padding: 2px;
+    background: linear-gradient(45deg, var(--primary), transparent, var(--accent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.product-mockup .screen {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Steps */
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.step-card {
+    background: var(--bg-secondary);
+    padding: 30px;
+    border-radius: 16px;
+    position: relative;
+    /* For overflow hidden if needed */
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.03);
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    z-index: 0;
+}
+
+.step-card h3 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.step-card p {
+    position: relative;
+    z-index: 1;
+    color: var(--text-muted);
+}
+
+.summary-text {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Testimonial */
+.section-glass {
+    background: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+    position: relative;
+}
+
+.section-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 14, 0.85);
+    /* Overlay */
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    /* Glass */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: left;
+    transition: var(--transition);
+    z-index: 1;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.quote-icon {
+    font-size: 4rem;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.quote-text {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.benefit-item {
+    transition: transform 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: scale(1.05);
+}
+
+.benefit-item h3 {
+    margin: 20px 0 10px;
+    font-size: 1.3rem;
+}
+
+.benefit-item p {
+    color: var(--text-muted);
+}
+
+/* Guarantee */
+.section-gradient-reverse {
+    background: linear-gradient(0deg, var(--bg-dark) 0%, #151520 100%);
+    text-align: center;
+}
+
+.guarantee-badge {
+    margin-bottom: 30px;
+}
+
+/* Offer */
+.section-hero-footer {
+    padding: 100px 0;
+    text-align: center;
+    background: radial-gradient(circle at top, #1a1a2e 0%, var(--bg-dark) 70%);
+}
+
+.offer-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--primary);
+    padding: 60px 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: scale(1.02);
+}
+
+.price {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 20px 0;
+    text-shadow: 0 0 20px var(--primary-glow);
+}
+
+.currency {
+    font-size: 2rem;
+    vertical-align: super;
+}
+
+.urgency {
+    margin-top: 30px;
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-muted);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    /* Compact Container */
+    .container {
+        padding: 0 20px;
+    }
+
+    /* Tighter Sections */
+    section {
+        padding: 30px 0;
+    }
+
+    .hero,
+    .section-glass {
+        background-attachment: scroll !important;
+        background-position: center top !important;
+        /* Adjust position if needed */
+    }
+
+    /* Compact Hero */
+    .hero {
+        padding: 60px 0 20px;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+        /* Even smaller headline */
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .hero .subtitle {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .hero .description {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    @keyframes glowPulse {
+        0% {
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1);
+        }
+
+        50% {
+            box-shadow: 0 0 40px var(--primary-glow), 0 0 20px var(--accent-glow);
+            transform: scale(1.05);
+        }
+
+        100% {
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1);
+        }
+    }
+
+    /* ... existing code ... */
+
+    .hero-visual {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 150px;
+        top: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        margin: 15px auto 0;
+        opacity: 0.9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-visual .glass-card {
+        /* Reset absolute positioning from desktop */
+        position: static !important;
+        transform: none !important;
+        width: 85%;
+        max-width: 300px;
+        margin: 0;
+        /* Let flexbox handle centering */
+        padding: 15px;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.15);
+
+        /* Reset any left/top/right/bottom */
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        animation: float-gentle 4s ease-in-out infinite;
+    }
+
+    /* Button Click Animation */
+    .cta-button:active {
+        transform: scale(0.95) !important;
+        filter: brightness(0.9);
+        transition: transform 0.1s ease;
+    }
+
+    /* Compact Typography */
+    .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    /* Compact Grids */
+    .content-wrapper,
+    .problem-grid,
+    .steps-container,
+    .testimonials-grid,
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        /* Tighter gap */
+    }
+
+    /* Compact Cards */
+    .problem-card,
+    .step-card,
+    .testimonial-card,
+    .offer-card {
+        padding: 15px;
+        /* Minimal padding */
+    }
+
+    .problem-card .icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .step-number {
+        font-size: 2.5rem;
+        top: -5px;
+        left: 10px;
+    }
+
+    .quote-icon {
+        font-size: 2.5rem;
+        margin-bottom: 5px;
+    }
+
+    .quote-text {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    /* Compact Offer */
+    .offer-card {
+        padding: 20px 15px;
+    }
+
+    /* Product Image Mobile Style */
+    .product-image-offer {
+        width: 80%;
+        max-width: 250px;
+        height: auto;
+        margin: 0 auto 15px;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+    }
+
+    .price {
+        font-size: 2.5rem;
+        margin: 10px 0;
+    }
+
+    .intro-text,
+    .benefit-list {
+        text-align: center;
+    }
+
+    .logo-img {
+        /* Assuming there's a logo or guarantee img */
+        max-width: 100px !important;
+    }
+
+    .cta-button {
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+        font-size: 0.9rem;
+    }
+
+    .glass-card {
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 10px 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        white-space: normal;
+        max-width: 90%;
+        width: auto;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
